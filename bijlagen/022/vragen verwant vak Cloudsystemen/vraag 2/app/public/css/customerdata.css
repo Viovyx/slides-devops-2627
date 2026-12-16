@@ -1,0 +1,28 @@
+h2 {
+    font-family: LoftyGoals;
+    color: var(--accent-color);
+}
+
+table, form {
+    margin-bottom: 1em;
+}
+
+table {
+    width: 100%;
+}
+
+th {
+    text-align: left;
+}
+
+.appointmentsTable {
+
+}
+
+.customerDataForm {
+    display: grid;
+}
+
+.passwordWarning {
+    color: red;
+}

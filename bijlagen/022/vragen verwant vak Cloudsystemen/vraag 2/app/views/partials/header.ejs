@@ -1,0 +1,13 @@
+<header>
+  <nav>
+    <% if (locals.loggedInAs) { %>
+      <a href="/book-appointment">Afspraak</a>
+      <a href="/customer-data">Gegevens</a>
+      <a id="logoutLink" href="/logout">Uitloggen</a>
+      <% } else { %>
+        <a href="/register">Registreren</a>
+        <a href="/login">Inloggen</a>
+        <% } %>
+  </nav>
+  <a href="/"><h1>Dierenoppas</h1></a>
+</header>

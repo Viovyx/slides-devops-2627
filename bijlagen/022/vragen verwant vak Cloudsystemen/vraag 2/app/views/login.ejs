@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dierenoppas - inloggen</title>
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/loginform.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+    <main>
+    <form method="POST" action="#">
+        <label for="email">email</label><input id="email" name="email" type="email">
+        <label for="wachtwoord">wachtwoord</label><input id="password" name="password" type="password">
+        <input id="loginButton" type="submit" value="Verzenden">
+    </form>
+</main>
+    <%- include('partials/footer') %>
+</body>
+</html>

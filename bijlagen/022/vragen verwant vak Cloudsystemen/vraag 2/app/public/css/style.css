@@ -1,0 +1,102 @@
+@font-face {
+    font-family: 'LoftyGoals';
+    src: url('/fonts/LoftygoalsRegular-9Y5Xy.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Fira';
+    src: url('/fonts/FiraSans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    /* should not be *too* light */
+    --accent-color: coral;
+    --body-text-color: #333;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: grid;
+    grid-template-areas:
+    ". h ."
+    ". m ."
+    "f f f";
+    grid-template-columns: auto minmax(auto, min(95%,960px)) auto;
+    grid-template-rows: min-content 1fr 300px;
+    color: var(--body-text-color);
+}
+
+main {
+    grid-area: m;
+}
+
+header {
+    grid-area: h;
+    color: var(--accent-color);
+}
+
+nav {
+    display: flex;
+    justify-content: end;
+    color: black;
+}
+
+nav a {
+    font-family: LoftyGoals;
+    font-size: 150%;
+    width: 8rem;
+    text-align: end;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    min-height: 4rem;
+    justify-content: end;
+    color: var(--accent-color);
+}
+
+nav a:hover::before {
+    font-size: 150%;
+    content: '🐾';
+    color: transparent;
+    text-shadow: 0 0 0 var(--accent-color);
+}
+
+h1 {
+    font-family: 'LoftyGoals', sans-serif;
+    text-align: center;
+    color: var(--accent-color);
+}
+
+a {
+    text-decoration: none;
+}
+
+p {
+    font-family: Fira;
+    line-height: 1.75em;
+    margin-bottom: 1em;
+    text-align: justify;
+}
+
+footer {
+    grid-area: f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: LoftyGoals;
+    background-color: var(--accent-color);
+    font-size: 18pt;
+    color: white;
+}
+
+input:focus {
+    outline: var(--accent-color);
+    border-color: var(--accent-color);
+  }

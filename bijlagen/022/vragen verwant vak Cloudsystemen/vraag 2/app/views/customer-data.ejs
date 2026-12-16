@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dierenoppas - klantgegevens</title>
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/customerdata.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.js"></script>
+    <script defer>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('customerData', () => ({
+                email: "<%= email %>",
+                confirmEmail: '',
+                password: "",
+                acceptablePassword: false,
+                checkPasswordStrength() {
+                    const strength = this.evaluatePasswordStrength(this.password);
+                    this.acceptablePassword = strength >= 4;
+                },
+                evaluatePasswordStrength(password) {
+                    let strength = 0;
+                    if (password.length >= 8) strength++;
+                    if (/[A-Z]/.test(password)) strength++;
+                    if (/[a-z]/.test(password)) strength++;
+                    if (/[0-9]/.test(password)) strength++;
+                    if (/[^A-Za-z0-9]/.test(password)) strength++;
+                    return strength;
+                }
+            }));
+        });
+    </script>
+</head>
+
+<body x-data="customerData">
+    <%- include('partials/header') %>
+        <main>
+            <% if (appointments.length> 0) { %>
+                <h2>Afspraken</h2>
+                <table class="appointmentsTable">
+                    <tr>
+                        <th>tijdstip</th>
+                        <th>details</th>
+                        <th>bedrag</th>
+                        <th>reeds betaald</th>
+                    </tr>
+                    <% for (let appointment of appointments) { %>
+                        <tr>
+                            <td>
+                                <%= appointment.start_date %>
+                            </td>
+                            <td>
+                                <%= appointment.details %>
+                            </td>
+                            <td>
+                                <%= appointment.amount %>
+                            </td>
+                            <td>
+                                <%= appointment.payment_registered ? "ja" : "neen" %>
+                            </td>
+                        </tr>
+                        <% } %>
+                </table>
+                <% } %>
+                    <h2>Klantgegevens wijzigen</h2>
+                    <form class="customerDataForm" action="/customer-data" method="post">
+                        <label>e-mail (kan niet gewijzigd worden)</label>
+                        <input type="email" name="email" x-model="email" disabled><br>
+                        <label>naam</label>
+                        <input type="text" name="name" required value="<%= name %>"><br>
+                        <label>wachtwoord</label>
+                        <input type="password" id="password" name="password" x-model="password"
+                            @input="checkPasswordStrength" required>
+                        <button type="submit">Bijwerken</button>
+                    </form>
+                    <template x-if="password && !acceptablePassword">
+                        <p class="passwordWarning">Dit nieuwe wachtwoord is niet sterk genoeg.</p>
+                    </template>
+                    <h2>Profiel verwijderen</h2>
+                    <form class="profileRemovalForm" action="/delete-profile" method="post">
+                        <p>U kan uw profiel en persoonsgegevens <strong>onherroepelijk</strong> verwijderen. Uw facturen
+                            blijven bewaard tot ze
+                            volledig
+                            verwerkt zijn in onze boekhouding. Indien u zeker bent dat u uw profiel wenst te wissen, vul
+                            dan hieronder uw e-mailadres in en klik op
+                            "persoonsgegevens verwijderen".</p>
+                        <input type="email" name="confirm-email" x-model="confirmEmail" required>
+                        <button id="confirm-deletion" :disabled="email !== confirmEmail" type="submit">Persoonsgegevens
+                            verwijderen</button>
+                    </form>
+        </main>
+        <%- include('partials/footer') %>
+</body>
+
+</html>
