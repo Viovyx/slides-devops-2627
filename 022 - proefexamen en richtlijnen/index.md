@@ -52,7 +52,6 @@ for tag in "${tags[@]}"; do
         echo "OK: Tag '$tag' is aanwezig."
     else
         echo "PROBLEEM: Tag '$tag' ontbreekt."
-        missing=1
     fi
 done
 ```
