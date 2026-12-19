@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dierenoppas - beveiligingsstap login</title>
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/loginform.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+    <main>
+        <p>Als je net hebt proberen inloggen, zou je dadelijk een extra veiligheidscode moeten ontvangen op je e-mailadres <%= email %>. Gelieve die hieronder in te vullen.</p>
+    <form method="POST" action="#">
+        <label for="beveiligingscode">code</label><input id="twofactorcode" name="twofactorcode" type="text">
+        <input id="verifyLoginButton" type="submit" value="Verzenden">
+    </form>
+</main>
+    <%- include('partials/footer') %>
+</body>
+</html>

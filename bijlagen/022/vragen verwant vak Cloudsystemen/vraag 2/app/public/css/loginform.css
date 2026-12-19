@@ -1,0 +1,7 @@
+form {
+    display: grid;
+}
+
+.passwordWarning {
+    color: red;
+}

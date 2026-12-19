@@ -1,0 +1,14 @@
+BASE_DOMAIN=http://localhost:3000
+DB_HOST=db
+DB_USER=root
+DB_PASSWORD=your_password
+MARIADB_ROOT_PASSWORD=your_password
+DB_NAME=pet_sitting_service
+DB_PORT=3306
+SESSION_SECRET=secret_from_everyone
+EMAIL_HOST=mailhog
+EMAIL_USER=admin@dierenoppas.be
+EMAIL_PASSWORD=somepassword
+EMAIL_PORT=1025
+EXECUTION_ENVIRONMENT=development
+PORT=3000

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dierenoppas - registreren</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.js"></script>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('formValidation', () => ({
+                acceptingCookies: false,
+                password: "",
+                acceptablePassword: false,
+                checkPasswordStrength() {
+                    const strength = this.evaluatePasswordStrength(this.password);
+                    this.acceptablePassword = strength >= 4;
+                },
+                evaluatePasswordStrength(password) {
+                    let strength = 0;
+                    if (password.length >= 8) strength++;
+                    if (/[A-Z]/.test(password)) strength++;
+                    if (/[a-z]/.test(password)) strength++;
+                    if (/[0-9]/.test(password)) strength++;
+                    if (/[^A-Za-z0-9]/.test(password)) strength++;
+                    return strength;
+                }
+            }));
+        }); 
+    </script>
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/registrationform.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+        <main x-data="formValidation">
+            <form action="/register" method="post">
+                <label for="name">naam</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">e-mail</label>
+                <input type="email" id="email" name="email" required>
+                <label for="phone">telefoonnummer</label>
+                <input type="text" id="phone" name="phone" required>
+                <label for="city">gemeente</label>
+                <input type="text" id="city" name="city" required>
+                <label for="street">straat</label>
+                <input type="text" id="street" name="street" required>
+                <label for="building">huisnummer</label>
+                <input type="text" id="building" name="building" required>
+                <label>wachtwoord</label>
+                <input type="password" id="password" name="password" x-model="password" @input="checkPasswordStrength"
+                    required>
+                <div>
+                    <label for="accept-cookies">cookies aanvaarden</label>
+                    <input type="checkbox" id="accept-cookies" name="accept-cookies" required
+                        x-model="acceptingCookies">
+                </div>
+                <button type="submit" :disabled="!acceptablePassword || !acceptingCookies" id="registration-button">Registreren</button>
+            </form>
+            <template x-if="!acceptingCookies">
+                <p class="passwordWarning">Om een account aan te maken, moet je het gebruik van een login cookie
+                    accepteren We slaan geen andere cookies op.</p>
+            </template>
+            <template x-if="!acceptablePassword">
+                <p class="passwordWarning">Je wachtwoord is te zwak. Een sterk wachtwoord omvat een voldoende lange
+                    reeks
+                    hoofdletters, kleine letters, getallen en overige tekens.</p>
+            </template>
+        </main>
+        <%- include('partials/footer') %>
+</body>
+
+</html>

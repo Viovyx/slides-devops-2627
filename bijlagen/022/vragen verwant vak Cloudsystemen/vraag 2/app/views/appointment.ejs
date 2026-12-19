@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dierenoppas - afspraak boeken</title>
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/appointmentform.css">
+</head>
+
+<body>
+    <%- include('partials/header') %>
+        <main>
+            <form action="/book-appointment" method="post">
+                <label for="startDate">startdatum</label>
+                <input type="date" id="startDate" name="startDate" required>
+                <label for="details">opmerkingen</label>
+                <textarea id="details" name="details"
+                    placeholder="voorkeurstijdstip, eventueel aantal herhalingen, eventuele einddatum,..."
+                    required></textarea>
+                <button type="submit">afspraak aanvragen</button>
+            </form>
+            <p>Opgelet! Een afspraak moet steeds bevestigd worden door de dierenoppas voor ze kan doorgaan. U wordt hier normaal de dag van de boeking van op de hoogte gesteld.</p>
+        </main>
+        <%- include('partials/footer') %>
+</body>
+
+</html>

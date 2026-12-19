@@ -1,0 +1,26 @@
+{
+  "name": "dierenoppas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-async-errors": "^3.1.1",
+    "express-mysql-session": "^3.0.2",
+    "express-session": "^1.18.0",
+    "hash-wasm": "^4.11.0",
+    "luxon": "^3.4.4",
+    "mariadb": "^3.3.0",
+    "nodemailer": "^6.9.13"
+  },
+  "type": "module"
+}
